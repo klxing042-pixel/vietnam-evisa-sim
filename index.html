@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>越南电子签模拟练习站（非官方）</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f3f7fb;color:#16324a;font-size:17px;line-height:1.55}
+.banner{position:sticky;top:0;z-index:9;background:#b42318;color:#fff;padding:10px 14px;font-weight:700;text-align:center;font-size:15px}
+header{background:linear-gradient(135deg,#0b6e8f,#14a3a5);color:#fff;padding:22px 16px}header h1{margin:0 0 6px;font-size:26px}header p{margin:0}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#fff;position:sticky;top:44px;z-index:8;border-bottom:1px solid #dbe7f0}
+nav button{flex:0 0 auto;border:1px solid #0b6e8f;background:#fff;color:#0b6e8f;border-radius:999px;padding:10px 14px;font-size:16px;min-height:44px;cursor:pointer}
+nav button.on{background:#0b6e8f;color:#fff}
+main{max-width:860px;margin:auto;padding:14px}
+.card{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(20,60,90,.08)}
+h2{margin:4px 0 12px;font-size:22px}h3{margin:16px 0 8px}
+.btn{display:inline-block;background:#0b6e8f;color:#fff;border:0;border-radius:12px;padding:13px 20px;font-size:17px;min-height:48px;cursor:pointer;text-decoration:none;margin:4px 4px 4px 0}
+.btn.alt{background:#fff;color:#0b6e8f;border:2px solid #0b6e8f}.btn.warn{background:#e67e22}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.price{border:2px solid #dbe7f0;border-radius:14px;padding:14px}.price b{font-size:20px;color:#0b6e8f}
+label{display:block;margin:14px 0 5px;font-weight:700}.hint{color:#5a7186;font-size:15px}.ex{color:#0b7a55;font-size:15px}
+input,select{width:100%;padding:13px;border:1.5px solid #b9cddd;border-radius:10px;font-size:17px;background:#fff}
+.err{color:#b42318;font-weight:700;margin-top:6px;white-space:pre-line}.ok{color:#0b7a55;font-weight:700}
+.progress{height:12px;background:#dbe7f0;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:#14a3a5;transition:.3s}
+.step,.page{display:none}.step.on,.page.on{display:block}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #e3edf5;padding:9px;text-align:left;vertical-align:top}
+.alert{background:#fff4e5;border:1.5px solid #f0a04b;border-radius:12px;padding:13px;margin:12px 0}
+.danger{background:#fdecea;border-color:#e57373}.good{background:#e8f7f0;border-color:#4caf8d}
+.tag{display:inline-block;background:#e3f2f7;border-radius:99px;padding:3px 10px;margin:2px;font-size:14px}
+img.prev{max-width:180px;border-radius:10px;margin-top:8px;display:none}
+footer{padding:24px 16px 40px;color:#5a7186;text-align:center}
+.check{display:flex;gap:10px;align-items:flex-start;margin:14px 0}.check input{width:24px;height:24px;flex:0 0 auto}
+.locked{opacity:.55;pointer-events:none}
+</style></head><body>
+<div class="banner">本站为模拟练习工具，非越南政府官方网站，不代办、不保证出签。真办理请认准官网 evisa.gov.vn</div>
+<header><h1>越南电子签模拟练习站</h1><p>英文原词 + 汉语对照 · 先在这里填对，再去官网真办理 · 官网填错费用不退，练习不花钱</p></header>
+<nav id="nav">
+<button data-p="home" class="on">首页总览（免费）</button><button data-p="form">模拟表单</button><button data-p="review">核对页</button><button data-p="pay">付款模拟</button><button data-p="search">SEARCH 查结果</button><button data-p="landing">落地清单</button><button data-p="anti">防仿站</button>
+</nav>
+<main>
+<section class="page on" id="p-home">
+<div class="card"><h2>全流程总览（免费看）</h2>
+<p><span class="tag">1 上传两张图</span>→<span class="tag">2 填8大部分</span>→<span class="tag">3 核对页</span>→<span class="tag">4 付款</span>→<span class="tag">5 SEARCH查结果</span>→<span class="tag">6 下载打印</span>→<span class="tag">7 落地换另纸签</span></p>
+<p>官网费用：<b>Single-entry（单次入境）25美元</b> / <b>Multiple-entry（多次入境）50美元</b>，最长90天，约3个工作日出结果（周末顺延）。费用不退、提交后不能改，所以先模拟。</p>
+<div class="alert"><b>环境建议：</b>关VPN、广告拦截、浏览器自动翻译；电脑 Chrome/Edge 比手机稳。</div>
+<a class="btn" href="https://evisa.gov.vn" target="_blank" rel="noopener">官网直达 evisa.gov.vn</a>
+<a class="btn alt" href="https://thithucdientu.gov.vn" target="_blank" rel="noopener">备用官网 thithucdientu.gov.vn</a>
+<p class="hint">点之前先看地址栏域名拼写，只认这两个。</p></div>
+<div class="card"><h2>免费 / 付费对比</h2><div class="grid">
+<div class="price"><b>免费层</b><ul><li>全流程总览</li><li>8大部分结构说明</li><li>防仿站指南</li><li>费用说明</li></ul></div>
+<div class="price"><b>付费层（价格待定）</b><ul><li>完整模拟表单+逐项校验</li><li>核对页+陪填清单</li><li>付款/SEARCH模拟</li><li>落地入境清单</li></ul>
+<p>单次模拟包 ¥___ / 家庭包 ¥___ / 人工陪填 ¥___（运营方定价后公布）</p></div></div>
+<h3>注册 / 登录（前端模拟占位）</h3>
+<label>Email（邮箱）</label><input id="regEmail" placeholder="example@example.com">
+<label>Password（密码）</label><input type="password" placeholder="模拟输入，不上传不保存">
+<p><button class="btn alt" onclick="reg()">模拟注册/登录</button> <span id="regMsg" class="ok"></span></p>
+<p><button class="btn warn" onclick="unlock()">测试解锁付费层（模拟，不扣款）</button> <span id="unlockMsg" class="ok"></span></p>
+<p class="hint">正式版注册只收邮箱+密码；护照号、卡号永不上传服务器。本页所有输入只留在你的浏览器本地，不发送任何请求。</p></div>
+<div class="card"><h2>8大部分结构</h2><ol>
+<li>PERSONAL INFORMATION（个人信息）</li><li>REQUESTED INFORMATION（申请签证信息）</li><li>PASSPORT INFORMATION（护照信息）</li><li>CONTACT INFORMATION（联系信息）</li><li>OCCUPATION（职业，可不填）</li><li>INFORMATION ABOUT THE TRIP（行程信息）</li><li>CHILDREN ON YOUR PASSPORT（同行儿童）</li><li>EXPENSES AND INSURANCE（费用与保险）</li></ol>
+<button class="btn" onclick="go('form')">开始模拟填表</button></div>
+</section>
+<section class="page" id="p-form">
+<div class="card"><h2>模拟表单（付费层）</h2>
+<div id="lockTip" class="alert danger">尚未解锁：回首页点「测试解锁」即可练习（模拟不扣款）。</div>
+<p><button class="btn alt" onclick="fillDemo()">一键填入示例 ZHANG SAN</button>
+<button class="btn alt" onclick="saveDraft()">暂存草稿（本地）</button>
+<button class="btn alt" onclick="clearDraft()">清除草稿</button></p>
+<p id="progText">第 0/8 部分：上传两张图</p><div class="progress"><i id="progBar" style="width:6%"></i></div>
+<div id="formBody" class="locked">
+
+<div class="step on" data-step="0"><h3>第0步 Upload images（上传两张图）</h3>
+<label>Portrait photography（证件照）*</label><p class="hint">白底4×6cm、JPG/JPEG、小于2MB、正面、不戴眼镜帽子、深色衣服。仅本地预览，不上传。</p>
+<input type="file" id="photo" accept=".jpg,.jpeg" onchange="prevImg(this,'prev1')"><img class="prev" id="prev1"><div class="err" id="e-photo"></div>
+<label>Passport data page image（护照资料页图）*</label><p class="hint">整页四角完整、无反光、机读码清楚。仅本地预览，不上传。</p>
+<input type="file" id="passimg" accept=".jpg,.jpeg" onchange="prevImg(this,'prev2')"><img class="prev" id="prev2"><div class="err" id="e-passimg"></div>
+<div class="alert"><b>Face compare（人脸比对）：</b>两图齐全后官网自动比对，通过显示 Match（匹配通过）；不过显示 Image invalid（图片无效），换照片重传。<span id="faceMsg" class="ok"></span></div>
+<div class="alert danger"><b>OCR核对提醒：</b>官网会自动识别护照填表。自动填的姓名/出生日期/护照号/签发到期日，必须对着实体护照逐字核对，尤其 0 与 O、1 与 I。</div>
+<div class="alert"><b>踩坑：</b>护照图报 "File has script tag, please try again"（文件含脚本标签）= 图片元数据触发安全扫描。把图片重新导出为干净JPG、文件名改简单英文（如 passport.jpg）再传。本站图片只在本地处理。</div>
+<label class="check"><input type="checkbox" id="ocrCheck"><span>我已理解：OCR自动填的内容要逐字核对（模拟练习可勾选继续）</span></label>
+</div>
+
+<div class="step" data-step="1"><h3>1. PERSONAL INFORMATION（个人信息）</h3>
+<label>Surname (Last name)（姓）*</label><input id="surname" placeholder="ZHANG"><p class="ex">示例 ZHANG，照护照机读码拼音</p>
+<label>Middle and given name (First name)（名）*</label><input id="given" placeholder="SAN">
+<label>Date of birth（出生日期）*</label><input id="dob" placeholder="01/01/1990"><p class="hint">格式 DD/MM/YYYY（日/月/年），选 Full（完整日期）</p>
+<label>Sex（性别）*</label><select id="sex"><option value="">请选择</option><option>Male（男）</option><option>Female（女）</option></select>
+<label>Nationality（国籍）*</label><input id="nationality" placeholder="China">
+<label>Identity Card（身份证号）</label><input id="idcard" placeholder="可不填"><p class="hint">留空即可，少填少泄露</p>
+<label>Email（邮箱）*</label><input id="email" placeholder="example@example.com">
+<label>Re-enter Email（再次输入邮箱）*</label><input id="email2" placeholder="example@example.com">
+<label class="check"><input type="checkbox" id="agreeEmail" checked><span>Agree to create account by email（同意用邮箱建账户）保持勾选，记得查激活信含垃圾箱</span></label>
+<label>Religion（宗教）*</label><input id="religion" placeholder="None"><p class="ex">无宗教填 None（无）</p>
+<label>Place of birth（出生地）*</label><input id="pob" placeholder="SHANDONG"><p class="hint">照护照出生地英文抄</p>
+<label>Used other passports to enter Vietnam?（是否用过其他护照进越南）</label><select id="otherPass"><option>No（否）</option><option>Yes（是）</option></select>
+<label>Multiple nationalities?（是否多重国籍）</label><select id="multiNat"><option>No（否）</option><option>Yes（是）</option></select>
+<label>Violation of Vietnamese laws?（是否在越南违法过）</label><select id="violation"><option>No（否）</option><option>Yes（是）</option></select>
+</div>
+
+<div class="step" data-step="2"><h3>2. REQUESTED INFORMATION（申请签证信息）</h3>
+<label>To issue e-Visa for（申请类型）*</label>
+<select id="visaType" onchange="updFee()"><option value="Multiple-entry">Multiple-entry（多次入境，50美元）</option><option value="Single-entry">Single-entry（单次入境，25美元）</option></select>
+<p class="hint">只去一次选单次；90天内多次进出选多次。选错不能改、费用不退。</p>
+<label>Grant e-Visa valid from（签证生效日）*</label><input id="validFrom" placeholder="03/01/2027"><p class="hint">最早可能出发日，可略提前几天，DD/MM/YYYY</p>
+<label>To（签证到期日）*</label><input id="validTo" placeholder="02/04/2027"><p class="hint">与生效日间隔不超过90天，且早于护照到期日至少30天</p>
+</div>
+
+<div class="step" data-step="3"><h3>3. PASSPORT INFORMATION（护照信息）</h3>
+<label>Passport（护照号）*</label><input id="passportNo" placeholder="E00000000"><p class="hint">仅本地格式校验，不上传。逐字核对 0/O、1/I</p>
+<label>Issuing Authority/Place of issue（签发机关/签发地）</label><input id="issuePlace" placeholder="SHENZHEN"><p class="hint">照护照抄，可不填</p>
+<label>Type（护照类型）*</label><select id="passType"><option>Ordinary passport（普通护照）</option></select>
+<label>Date of issue（签发日期）*</label><input id="issueDate" placeholder="01/01/2022">
+<label>Expiry date（到期日期）*</label><input id="expiryDate" placeholder="01/01/2032">
+<label>Do you hold any other valid passports?（是否持有其他有效护照）</label><select id="otherValid"><option>No（否）</option><option>Yes（是）</option></select>
+</div>
+
+<div class="step" data-step="4"><h3>4. CONTACT INFORMATION（联系信息）</h3>
+<label>Permanent residential address（永久居住地址）*</label><input id="addr1" placeholder="Room 101, Building A, Nanshan District, Shenzhen, Guangdong, China">
+<label>Contact address（联系地址）*</label><input id="addr2"><button class="btn alt" type="button" onclick="copyAddr()">与永久地址相同（一键复制）</button>
+<label>Telephone number（电话）*</label><input id="phone" placeholder="+86 138****0000">
+<h3>Emergency contact（紧急联系人，四格必填）</h3>
+<label>Full name（姓名）*</label><input id="emName" placeholder="ZHANG MOTHER">
+<label>Current residential address（现住址）*</label><input id="emAddr" placeholder="Shenzhen, Guangdong, China">
+<label>Telephone（电话）*</label><input id="emPhone" placeholder="+86 139****0000">
+<label>Relationship（关系）*</label><select id="emRel"><option>Mother（母亲）</option><option>Father（父亲）</option><option>Spouse（配偶）</option><option>Friend（朋友）</option><option>Brother（兄弟）</option></select>
+</div>
+
+<div class="step" data-step="5"><h3>5. OCCUPATION（职业，可整段不填）</h3>
+<label>Occupation（职业）</label><select id="occ"><option value="">不填</option><option>Businessman（商人）</option><option>Employee（上班族）</option><option>Official（公务员）</option><option>Student（学生）</option><option>Retired（退休）</option><option>Unemployed（无业）</option><option>Others（其他）</option></select>
+<label>Occupation Info（职业说明）</label><input id="occInfo">
+<label>Company name（公司名）</label><input id="company">
+<label>Position（职位）</label><input id="position">
+<label>Company address/phone（公司地址电话）</label><input id="companyAddr">
+<p class="hint">选了职业后公司信息可不填，整段留空也可以。</p></div>
+
+<div class="step" data-step="6"><h3>6. INFORMATION ABOUT THE TRIP（行程信息）</h3>
+<label>Purpose of entry（入境目的）*</label><select id="purpose"><option>Tourist（旅游）</option></select>
+<label>Intended date of entry（预计入境日期）*</label><input id="entryDate" placeholder="03/01/2027"><p class="hint">须在签证有效期内</p>
+<label>Intended length of stay in Viet Nam（预计停留天数）*</label><input id="stayDays" type="number" placeholder="30">
+<label>Phone number (in Viet Nam)（越南电话）</label><input id="vnPhone" placeholder="可不填">
+<label>Residential address in Viet Nam（越南住宿地址）*</label><input id="vnAddr" placeholder="Lotus Rock Hotel, 231 Nguyen Van Linh, Thanh Khe Ward, Da Nang"><p class="hint">填拟住酒店即可，不要求已订房</p>
+<label>Province/city（省/市）*</label><select id="city"><option>DA NANG City（岘港市）</option><option>HA NOI City（河内市）</option><option>HO CHI MINH City（胡志明市）</option><option>KHANH HOA Province（庆和省/芽庄）</option><option>KIEN GIANG Province（坚江省/富国岛）</option></select>
+<label>Ward/commune（坊/社）*</label><select id="ward"><option>THANH KHE WARD（清溪坊·岘港）</option><option>HAI CHAU WARD（海州坊·岘港）</option><option>HOAN KIEM WARD（还剑坊·河内）</option><option>BEN THANH WARD（滨城坊·胡志明）</option><option>THANH KHE COMMUNE（清溪社·郊县示例，慎选）</option></select>
+<p class="hint">2025年行政区划合并后用新名；输入完整关键词再选，如 THANH KHE。WARD（坊，城区）≠ COMMUNE（社，郊县），选错是高频坑。</p>
+<label>Intended border gate of entry（入境口岸）*</label><select id="gateIn"><option>Da Nang International Airport（岘港国际机场）</option><option>Noi Bai International Airport（河内内排机场）</option><option>Tan Son Nhat International Airport（胡志明市新山一机场）</option><option>Cam Ranh International Airport（金兰国际机场/芽庄）</option><option>Phu Quoc International Airport（富国国际机场）</option></select>
+<label>Intended border gate of exit（出境口岸）*</label><select id="gateOut"><option>Da Nang International Airport（岘港国际机场）</option><option>Noi Bai International Airport（河内内排机场）</option><option>Tan Son Nhat International Airport（胡志明市新山一机场）</option><option>Cam Ranh International Airport（金兰国际机场/芽庄）</option><option>Phu Quoc International Airport（富国国际机场）</option></select>
+<p class="hint">按实际飞的机场选，进出可以不同。</p>
+<label class="check"><input type="checkbox" id="tempRes"><span>Committed to declare temporary residence（承诺申报临时居住）必须勾选</span></label>
+<label>Agency/organisation/individual you'll contact?（在越南有联系机构/个人吗）</label><select id="agency"><option>No（否）</option><option>Yes（是）</option></select>
+<label>Been to Vietnam in the last year?（过去一年去过越南吗）</label><select id="beenVn"><option>No（否）</option><option>Yes（是）</option></select>
+<label>Relatives living in Vietnam?（有亲属住越南吗）</label><select id="relatives"><option>No（否）</option><option>Yes（是）</option></select>
+</div>
+
+<div class="step" data-step="7"><h3>7. CHILDREN ON YOUR PASSPORT（护照上同行儿童）</h3>
+<div class="alert good">没有14岁以下同本护照儿童：整段跳过，保持 <b>No Data（无数据）</b>，不要点加号。</div>
+<label class="check"><input type="checkbox" id="noChild" checked><span>No Data（无同行儿童）</span></label></div>
+
+<div class="step" data-step="8"><h3>8. EXPENSES AND INSURANCE（费用与保险）</h3>
+<label>Intended expenses（预计花费，美元）</label><input id="expenses" type="number" placeholder="1000">
+<label>Did you buy insurance?（是否买了保险）</label><select id="insurance"><option>No（否）</option><option>Yes（是）</option></select>
+<label>Who will cover the trip expenses?（谁承担费用）</label><select id="cover"><option>Personal（个人）</option><option>Company（公司）</option></select>
+<label>Payment method（付款方式）</label><select id="payMethod"><option>Cash（现金）</option><option>Credit card（信用卡）</option><option>Traveller's cheques（旅行支票）</option></select>
+<div class="alert"><b>重点纠正：</b>这是申报旅行消费方式，不是付签证费，选 Cash（现金）即可。</div>
+<label class="check"><input type="checkbox" id="declaration"><span>Declaration（声明）：我确认填写真实，知晓费用不退、提交后不能改</span></label>
+</div>
+
+<div class="err" id="stepErr"></div>
+<p><button class="btn alt" onclick="move(-1)">上一步</button>
+<button class="btn" id="nextBtn" onclick="move(1)">Next（下一步）</button></p>
+</div></div></section>
+<section class="page" id="p-review"><div class="card">
+<h2>Review application form（核对申请表）</h2>
+<div class="alert danger"><b>提交后不能改、费用不退，请逐项核对。</b>关键项：姓名拼音、护照号、出生日期、有效期、口岸，二次确认。</div>
+<div id="reviewTable"><p class="hint">填完表单点 Next 后这里自动汇总；也可点下面按钮生成。</p></div>
+<p><button class="btn alt" onclick="buildReview()">生成核对表</button>
+<button class="btn alt" onclick="window.print()">打印/保存陪填清单</button></p>
+<label>security code（验证码，模拟）</label><input id="secCode" placeholder="照官网图片输入，模拟随便填">
+<p><button class="btn" onclick="submitSim()">模拟提交</button></p>
+<div id="submitMsg"></div>
+<div class="alert"><b>踩坑：核对页空白 / 503 Service Unavailable（服务不可用）</b>——官网故障不是填错。等1分钟滚动查看，仍空白刷新一次；503就停，等15–20分钟同页刷新，不反复刷不关页；未付款无扣钱风险；已付款空白先 SEARCH 查状态，绝不直接再付。晚间高峰常见，可换备用官网 thithucdientu.gov.vn。</div>
+</div></section>
+
+<section class="page" id="p-pay"><div class="card">
+<h2>Payment（付款模拟）</h2>
+<div class="alert danger"><b>模拟付款，不会扣款。</b>本站不收签证费、不出现真实卡号输入框。</div>
+<table><tr><td id="feeName">Multiple-entry（多次入境）</td><td id="feeUsd">50美元</td></tr>
+<tr><td>折越南盾（示例，汇率以官网为准）</td><td id="feeVnd">1,286,000 VND</td></tr>
+<tr><td>交易手续费（示例）</td><td>约 49,961 VND</td></tr>
+<tr><td><b>总额示例</b></td><td><b id="feeTotal">1,335,961 VND</b></td></tr></table>
+<h3>支付方式教学</h3><ol>
+<li>选 International payment cards（国际支付卡）</li><li>选 Mastercard / Visa</li>
+<li>不支持微信/支付宝；国内卡需开通境外支付</li>
+<li>卡号只在官网付款页填，任何人让你在别处填卡号都是诈骗</li></ol>
+<label>Card number（卡号）</label><input disabled placeholder="**** **** **** ****（模拟占位，禁止输入真实卡号）">
+<p><button class="btn" onclick="paySim()">模拟付款</button></p><div id="payMsg"></div>
+<div class="alert"><b>银行预授权冻结：</b>付款后银行先显示「冻结」未扣款是正常现象，1–3天转正式扣款，不要重复付。</div>
+<div class="alert"><b>付款转圈：</b>网关转圈超过几分钟不要刷新乱点、不要重新申请；关掉页面也没关系，申请已存系统，用 SEARCH 找回 Unpaid（未付款）续付。</div>
+</div></section>
+
+<section class="page" id="p-search"><div class="card">
+<h2>SEARCH（查询结果模拟）</h2>
+<p class="hint">官网用申请编号+邮箱+出生日期查。结果不靠邮件通知，自己查；付款状态更新最长2小时。</p>
+<label>e-Visa app no.（申请编号）</label><input id="sNo" placeholder="EXAMPLE-2026-0001（示例）">
+<label>Email（邮箱）</label><input id="sEmail" placeholder="example@example.com">
+<label>Date of birth（出生日期）</label><input id="sDob" placeholder="01/01/1990">
+<p>点一种状态看演示：</p>
+<p><button class="btn alt" onclick="showStatus('unpaid')">Unpaid（未付款）</button>
+<button class="btn alt" onclick="showStatus('processing')">Processing（审批中）</button>
+<button class="btn alt" onclick="showStatus('accept')">Acceptance（已批准）</button>
+<button class="btn alt" onclick="showStatus('amend')">Amendment required（需补充）</button></p>
+<div id="statusBox"></div>
+</div></section>
+
+<section class="page" id="p-landing"><div class="card">
+<h2>落地入境清单</h2><ol>
+<li><b>入境前72小时内</b>免费填 prearrival.immigration.gov.vn 预申报拿 QR 码（不代替电子签）。</li>
+<li><b>落地先去 Visa on Arrival（落地签）柜台：</b>打印的电子签PDF + 护照 + 照片，免费换另纸签，不交「打印费」、不给小费。</li>
+<li><b>再过边检：</b>护照 + 另纸签；中国护照不在本上贴签，章盖另纸上。</li>
+<li><b>另纸签全程保管：</b>酒店登记要用，出境时交回；丢失会卡出境。</li>
+<li>电子签PDF打印2份随身带，核对姓名/护照号/有效期/多次入境字样。</li></ol>
+<div class="alert">护照有效期、口岸、有效期与电子签不一致都可能被拒入境，出行前再核一遍。</div>
+</div></section>
+
+<section class="page" id="p-anti"><div class="card">
+<h2>防仿站指南（免费）</h2>
+<div class="alert danger">只认两个官网域名：<b>evisa.gov.vn</b> 与 <b>thithucdientu.gov.vn</b>。.com/.org 结尾多为代办仿站，收费数倍且泄露证件。</div>
+<ul><li>核对地址栏拼写，字母多一个少一个都是假站</li>
+<li>官网单次25美元、多次50美元，收几百上千的不是官网</li>
+<li>官网不通过微信/支付宝收款，不私聊要卡号</li>
+<li>本站是模拟练习，永远不会让你在这里付签证费</li></ul>
+<a class="btn" href="https://evisa.gov.vn" target="_blank" rel="noopener">官网直达 evisa.gov.vn</a>
+<h3>隐私与退款（模拟版说明）</h3>
+<p>护照号、身份证号、卡号不上传服务器；图片仅本地预览；草稿只存浏览器本地，可一键清除。正式付费版：模拟服务未使用可退，已生成陪填清单不退（以运营方公布为准）。不代办、不保证出签，审批权在越南移民局。</p>
+</div></section>
+</main>
+<footer>越南电子签模拟练习站 · 非官方模拟工具 · 真办理认准 evisa.gov.vn</footer>
+<script>
+var unlocked=localStorage.getItem('vn_unlocked')==='1',step=0;
+var titles=['上传两张图','1/8 个人信息','2/8 申请签证信息','3/8 护照信息','4/8 联系信息','5/8 职业','6/8 行程信息','7/8 同行儿童','8/8 费用与保险'];
+function $(id){return document.getElementById(id)}
+function go(p){document.querySelectorAll('.page').forEach(function(e){e.classList.toggle('on',e.id==='p-'+p)});
+document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.p===p)});window.scrollTo(0,0);
+if(p==='review')buildReview()}
+document.querySelectorAll('#nav button').forEach(function(b){b.onclick=function(){go(b.dataset.p)}});
+function applyLock(){$('formBody').classList.toggle('locked',!unlocked);$('lockTip').style.display=unlocked?'none':'block';
+if(unlocked)$('unlockMsg').textContent='已解锁（测试）'}
+function unlock(){unlocked=true;localStorage.setItem('vn_unlocked','1');applyLock();go('form')}
+function reg(){var e=$('regEmail').value.trim();$('regMsg').textContent=e?'模拟登录成功：'+e:'请先填邮箱（模拟）'}
+function prevImg(inp,imgId){var f=inp.files[0],err=$('e-'+inp.id);err.textContent='';
+if(!f)return;
+if(!/\.jpe?g$/i.test(f.name))err.textContent='格式不对：只要 JPG/JPEG，请重新导出。';
+else if(f.size>2*1024*1024)err.textContent='文件超过2MB：请压缩后再传（本地处理，不上传）。';
+else{var r=new FileReader();r.onload=function(){var im=$(imgId);im.src=r.result;im.style.display='block'};r.readAsDataURL(f)}
+if($('photo').files[0]&&$('passimg').files[0])$('faceMsg').textContent=' Match（模拟匹配通过）'}
+function parseD(s){var m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec((s||'').trim());if(!m)return null;
+var d=new Date(+m[3],+m[2]-1,+m[1]);return(d.getDate()==+m[1]&&d.getMonth()==+m[2]-1)?d:null}
+function fmt(d){return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear()}
+function req(ids,errs){ids.forEach(function(id){if(!$(id).value.trim())errs.push('「'+id+'」必填没填')})}
+function validate(s){var e=[];
+if(s===0){if(!$('ocrCheck').checked)e.push('请先勾选OCR核对提醒（模拟可不传图，正式填表两图必填）')}
+if(s===1){req(['surname','given','dob','sex','nationality','email','email2','religion','pob'],e);
+if($('dob').value&&!parseD($('dob').value))e.push('出生日期格式错：要 DD/MM/YYYY，如 01/01/1990');
+if($('email').value&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('email').value))e.push('邮箱格式不对');
+if($('email').value!==$('email2').value)e.push('两次邮箱不一致：逐字核对再填');
+if(!$('agreeEmail').checked)e.push('Agree to create account by email 要保持勾选')}
+if(s===2){req(['validFrom','validTo'],e);var a=parseD($('validFrom').value),b=parseD($('validTo').value);
+if($('validFrom').value&&!a)e.push('生效日格式错：DD/MM/YYYY');if($('validTo').value&&!b)e.push('到期日格式错：DD/MM/YYYY');
+if(a&&b){var days=Math.round((b-a)/864e5);if(days<0)e.push('到期日不能早于生效日');
+if(days>90)e.push('有效期超过90天（现'+days+'天）：最晚到期日是 '+fmt(new Date(a.getTime()+90*864e5)))}}
+if(s===3){req(['passportNo','issueDate','expiryDate'],e);
+if($('passportNo').value&&!/^[A-Za-z0-9]{5,}$/.test($('passportNo').value.trim()))e.push('护照号格式不对：字母数字，核对0/O、1/I');
+var ex=parseD($('expiryDate').value),vt=parseD($('validTo').value);
+if($('expiryDate').value&&!ex)e.push('护照到期日格式错：DD/MM/YYYY');
+if(ex&&vt){if(ex<=vt)e.push('护照到期日必须晚于签证到期日');
+else if((ex-vt)/864e5<30)e.push('签证到期日须早于护照到期日至少30天，请提前签证到期日')}}
+if(s===4){req(['addr1','addr2','phone','emName','emAddr','emPhone'],e);
+if($('phone').value&&!/^\+86/.test($('phone').value.trim()))e.push('电话要 +86 开头，如 +86 138****0000')}
+if(s===6){req(['entryDate','stayDays','vnAddr'],e);
+var en=parseD($('entryDate').value),a=parseD($('validFrom').value),b=parseD($('validTo').value);
+if($('entryDate').value&&!en)e.push('入境日期格式错：DD/MM/YYYY');
+if(en&&a&&b&&(en<a||en>b))e.push('预计入境日期不在签证有效期内：改到 '+$('validFrom').value+' 至 '+$('validTo').value+' 之间');
+var sd=+$('stayDays').value;if(sd&&a&&b&&sd>Math.round((b-a)/864e5)+1)e.push('停留天数超过签证有效期天数');
+if(/COMMUNE/.test($('ward').value))e.push('提醒：你选了 COMMUNE（社，郊县）。酒店在城区应选 WARD（坊），请确认没选错');
+if(!$('tempRes').checked)e.push('必须勾选 Committed to declare temporary residence（承诺申报临时居住）')}
+if(s===8){if(!$('declaration').checked)e.push('必须勾选 Declaration（声明）才能 Next')}
+return e}
+function showStep(){document.querySelectorAll('.step').forEach(function(e){e.classList.toggle('on',+e.dataset.step===step)});
+$('progText').textContent='第 '+titles[step]+' 部分';$('progBar').style.width=((step+1)/9*100)+'%';
+$('nextBtn').textContent=step===8?'完成，去核对页':'Next（下一步）';$('stepErr').textContent=''}
+function move(d){if(d>0){var e=validate(step);if(e.length){$('stepErr').textContent=e.join('\n');return}
+if(step===8){buildReview();go('review');return}step++}else if(step>0)step--;showStep();window.scrollTo(0,0)}
+function copyAddr(){$('addr2').value=$('addr1').value}
+function updFee(){var m=$('visaType').value.indexOf('Multiple')===0;
+$('feeName').textContent=m?'Multiple-entry（多次入境）':'Single-entry（单次入境）';
+$('feeUsd').textContent=m?'50美元':'25美元';$('feeVnd').textContent=m?'1,286,000 VND':'643,000 VND（示例）';
+$('feeTotal').textContent=m?'1,335,961 VND':'约692,961 VND（示例）'}
+var fields=[['Surname（姓）','surname'],['Given name（名）','given'],['Date of birth（出生日期）','dob'],['Sex（性别）','sex'],['Nationality（国籍）','nationality'],['Email（邮箱）','email'],['Religion（宗教）','religion'],['Place of birth（出生地）','pob'],['Visa type（申请类型）','visaType'],['Valid from（生效日）','validFrom'],['Valid to（到期日）','validTo'],['Passport（护照号·本地显示）','passportNo'],['Passport expiry（护照到期日）','expiryDate'],['Address（永久地址）','addr1'],['Telephone（电话）','phone'],['Emergency contact（紧急联系人）','emName'],['Purpose（入境目的）','purpose'],['Entry date（预计入境）','entryDate'],['Stay days（停留天数）','stayDays'],['VN address（越南住宿）','vnAddr'],['Province/city（省/市）','city'],['Ward/commune（坊/社）','ward'],['Gate of entry（入境口岸）','gateIn'],['Gate of exit（出境口岸）','gateOut'],['Expenses（预计花费USD）','expenses'],['Cover（谁承担）','cover'],['Payment method（消费方式）','payMethod']];
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function buildReview(){var h='<table><tr><th>项目</th><th>你填的值</th><th></th></tr>';
+fields.forEach(function(f){h+='<tr><td>'+f[0]+'</td><td>'+esc($(f[1]).value||'（未填）')+'</td><td><button class="btn alt" onclick="go(\'form\')">编辑</button></td></tr>'});
+$('reviewTable').innerHTML=h+'</table>'}
+function submitSim(){$('submitMsg').innerHTML='<div class="alert good">模拟提交成功！Electronic document code / e-Visa app no.（申请编号示例）：<b>EXAMPLE-2026-0001</b><br>教学：截图保存编号，查结果全靠它。下一步去付款模拟。</div><button class="btn" onclick="go(\'pay\')">去付款模拟</button>'}
+function paySim(){$('payMsg').innerHTML='<div class="alert good">模拟付款完成（未扣款）。官网真付款后状态变 Processing（审批中），约3个工作日，自己用 SEARCH 查。</div><button class="btn" onclick="go(\'search\')">去 SEARCH 模拟</button>'}
+function showStatus(k){var m={
+unpaid:'<div class="alert"><b>Unpaid（未付款）</b>：点 Payment 续付同一申请，不用重填——这是找回未付款申请的关键路径。</div>',
+processing:'<div class="alert"><b>Processing（审批中）</b>：约3个工作日，周末提交顺延到周一开始审。耐心等，不要新建申请。</div>',
+accept:'<div class="alert good"><b>Acceptance（已批准）</b>：下载 e-Visa PDF，打印2份随身带，核对姓名/护照号/有效期/多次入境字样。再看落地清单。</div>',
+amend:'<div class="alert danger"><b>Amendment required（需补充修改）</b>：按要求补材料，不要新建申请。</div>'};
+$('statusBox').innerHTML=m[k]}
+function fillDemo(){var d={surname:'ZHANG',given:'SAN',dob:'01/01/1990',sex:'Male（男）',nationality:'China',email:'example@example.com',email2:'example@example.com',religion:'None',pob:'SHANDONG',validFrom:'03/01/2027',validTo:'02/04/2027',passportNo:'E00000000',issuePlace:'SHENZHEN',issueDate:'01/01/2022',expiryDate:'01/01/2032',addr1:'Room 101, Building A, Nanshan District, Shenzhen, Guangdong, China',addr2:'Room 101, Building A, Nanshan District, Shenzhen, Guangdong, China',phone:'+86 138****0000',emName:'ZHANG MOTHER',emAddr:'Shenzhen, Guangdong, China',emPhone:'+86 139****0000',entryDate:'03/01/2027',stayDays:'30',vnAddr:'Lotus Rock Hotel, 231 Nguyen Van Linh, Thanh Khe Ward, Da Nang',expenses:'1000'};
+Object.keys(d).forEach(function(k){$(k).value=d[k]});
+$('ocrCheck').checked=true;$('tempRes').checked=true;$('declaration').checked=true;updFee();
+$('stepErr').innerHTML='<span class="ok">示例已填入，可逐步点 Next 走通全程。</span>'}
+function saveDraft(){var o={};fields.forEach(function(f){o[f[1]]=$(f[1]).value});
+localStorage.setItem('vn_draft',JSON.stringify(o));alert('草稿已存浏览器本地（护照号也在本地，不上传）')}
+function clearDraft(){localStorage.removeItem('vn_draft');alert('本地草稿已清除')}
+(function(){try{var o=JSON.parse(localStorage.getItem('vn_draft')||'{}');
+Object.keys(o).forEach(function(k){if($(k))$(k).value=o[k]})}catch(e){}applyLock();showStep();updFee()})();
+</script></body></html>
